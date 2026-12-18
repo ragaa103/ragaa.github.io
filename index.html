@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحديد والنار | ورشة حدادة وتشكيل معادن</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mystyle.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">الحديد <span>والنار</span></div>
+    <div class="tagline">تفصيل وتشكيل جميع أعمال الحدادة والفيرفورجيه</div>
+  </header>
+
+  <main class="container">
+    <!-- العمود الأيمن: الاختيارات -->
+    <section>
+      <!-- الخطوة 1: نوع العمل والتصميم -->
+      <div class="card">
+        <h2><span class="step-badge">1</span> اختر نوع العمل والتصميم</h2>
+        <p class="subtitle">حدد المنتج المطلوب وتصميم الحديد الذي يناسبك.</p>
+
+        <div class="form-group">
+          <label for="projectType">نوع الطلب</label>
+          <select id="projectType">
+            <option value="بوابة حديد">بوابة حديد / مدخل</option>
+            <option value="شباك حماية">شباك حماية (حديد مشغول)</option>
+            <option value="درابزين">درابزين سلم / بلكونة</option>
+            <option value="قاعدة طاولة / أثاث">قاعدة طاولة / أثاث معدني</option>
+            <option value="تصميم خاص">عمل حدادة مخصص</option>
+          </select>
+        </div>
+
+        <div class="design-grid" id="designGrid">
+          <div class="design-option active" data-design="كلاسيك مزخرف" data-mult="1.25">
+            <div class="design-icon">⚜️</div>
+            <div class="design-name">كلاسيك مزخرف</div>
+            <div class="design-desc">زخارف وفيرفورجيه فخم</div>
+          </div>
+          <div class="design-option" data-design="مودرن بسيط" data-mult="1.0">
+            <div class="design-icon">☰</div>
+            <div class="design-name">مودرن بسيط</div>
+            <div class="design-desc">خطوط مستقيمة وعصرية</div>
+          </div>
+          <div class="design-option" data-design="هندسي متشابك" data-mult="1.15">
+            <div class="design-icon">❖</div>
+            <div class="design-name">هندسي متشابك</div>
+            <div class="design-desc">أشكال معينة وشبكية</div>
+          </div>
+          <div class="design-option" data-design="صناعي ثقيل" data-mult="1.3">
+            <div class="design-icon">⛨</div>
+            <div class="design-name">صناعي ثقيل</div>
+            <div class="design-desc">مسامير ظاهرة ومتانة عالية</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الخطوة 2: سمك الحديد -->
+      <div class="card">
+        <h2><span class="step-badge">2</span> اختر سمك الحديد</h2>
+        <p class="subtitle">كلما زاد السمك زادت القوة والوزن ومستوى الأمان.</p>
+
+        <div class="thickness-grid" id="thicknessGrid">
+          <button type="button" class="thickness-btn" data-thickness="2 مم" data-rate="600">
+            2 مم<small>خفيف</small>
+          </button>
+          <button type="button" class="thickness-btn active" data-thickness="4 مم" data-rate="950">
+            4 مم<small>قياسي</small>
+          </button>
+          <button type="button" class="thickness-btn" data-thickness="6 مم" data-rate="1400">
+            6 مم<small>ثقيل</small>
+          </button>
+          <button type="button" class="thickness-btn" data-thickness="8 مم" data-rate="1900">
+            8 مم<small>فائق القوة</small>
+          </button>
+          <button type="button" class="thickness-btn" data-thickness="10 مم" data-rate="2400">
+            10 مم<small>أقصى متانة</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- الخطوة 3: المقاسات والملاحظات -->
+      <div class="card">
+        <h2><span class="step-badge">3</span> أدخل المقاسات</h2>
+        <p class="subtitle">اكتب العرض والارتفاع المطلوب بالسنتيمتر (سم).</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="widthInput">العرض (سم)</label>
+            <input type="number" id="widthInput" value="120" min="10" max="1000" />
+          </div>
+          <div class="form-group">
+            <label for="heightInput">الارتفاع (سم)</label>
+            <input type="number" id="heightInput" value="150" min="10" max="1000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">تفاصيل إضافية / نوع الدهان</label>
+          <textarea id="notes" rows="3" placeholder="مثال: دهان أسود مطفي، لمسات ذهبية، أو أي ملاحظات خاصة..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- العمود الأيسر: ملخص الطلب -->
+    <aside>
+      <div class="card summary-card">
+        <h2>ملخص الطلب</h2>
+        <p class="subtitle">سعر تقديري يتحدث تلقائياً حسب اختياراتك.</p>
+
+        <div class="summary-line">
+          <span>نوع الطلب</span>
+          <strong id="sumProject">بوابة حديد</strong>
+        </div>
+        <div class="summary-line">
+          <span>التصميم</span>
+          <strong id="sumDesign">كلاسيك مزخرف</strong>
+        </div>
+        <div class="summary-line">
+          <span>سمك الحديد</span>
+          <strong id="sumThickness">4 مم</strong>
+        </div>
+        <div class="summary-line">
+          <span>المقاسات</span>
+          <strong id="sumDimensions">120 × 150 سم</strong>
+        </div>
+        <div class="summary-line">
+          <span>المساحة الإجمالية</span>
+          <strong id="sumArea">1.80 م²</strong>
+        </div>
+
+        <div class="summary-total">
+          <span>السعر التقديري</span>
+          <span class="price" id="sumPrice">2,138 ج.م</span>
+        </div>
+
+        <form id="quoteForm">
+          <div class="form-group">
+            <label for="custName">الاسم بالكامل</label>
+            <input type="text" id="custName" required placeholder="أحمد محمد" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">رقم الهاتف أو الواتساب</label>
+            <input type="text" id="custPhone" required placeholder="010 1234 5678" />
+          </div>
+        </form>
+          <!-- الخانة الجديدة للعنوان -->
+  <div class="form-group">
+    <label for="custAddress">العنوان بالتفصيل</label>
+    <input type="text" id="custAddress" required placeholder="المحافظة، المنطقة، اسم الشارع، رقم العقار" />
+  </div>
+  <button type="submit" class="btn-submit">إرسال الطلب عبر واتساب 📲</button>
+</form>
+        <div class="confirmation-msg" id="confirmationMsg">
+          ✅ يتم الآن فتح واتساب لإرسال تفاصيل طلبك مباشرة للورشة!
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+  <!-- قسم موقع الورشة -->
+<div class="card location-card">
+  <h2><span class="step-badge">📍</span> موقع الورشة</h2>
+  <p class="subtitle">تفضل بزيارتنا لمعاينة الخامات والتصاميم على أرض الواقع.</p>
+
+  <div class="location-info">
+    <p><strong>العنوان:</strong> شارع الصنايعية، بجوار ميدان كذا، القاهرة</p>
+    <p><strong>مواعيد العمل:</strong> يومياً من 9 صباحاً حتى 8 مساءً (ما عدا الجمعة)</p>
+  </div>
+
+  <!-- خريطة Google Maps التفاعلية -->
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.60389552708!2d31.18842343850942!3d30.05961847028759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2sCairo%2C%20Cairo%20Governorate!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg"
+      width="100%"
+      height="280"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <!-- زر فتح الموقع مباشرة في تطبيق الخرائط -->
+  <a
+    href="https://maps.google.com/?q=30.0444,31.2357"
+    target="_blank"
+    class="btn-map"
+  >
+    افتح الموقع على خرائط جوجل 🗺️
+  </a>
+</div>
+</body>
+</html>
